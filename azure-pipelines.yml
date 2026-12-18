@@ -1,0 +1,30 @@
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '20.x'
+    displayName: 'Install Node.js'
+
+  - script: npm ci
+    displayName: 'Install Dependencies'
+
+  - script: npx playwright install --with-deps chromium
+    displayName: 'Install Playwright Browser'
+
+  - script: npm test
+    displayName: 'Execute Playwright Tests'
+    env:
+      CI: 'true'
+
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: 'playwright-report'
+      artifact: 'Playwright-HTML-Report'
+      publishLocation: 'pipeline'
+    displayName: 'Publish Playwright HTML Report'
+    condition: always()
