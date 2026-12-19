@@ -5,7 +5,11 @@
   "main": "index.js",
   "scripts": {
     "test": "npx playwright test",
-    "test:report": "npx playwright show-report"
+    "playwright:report": "npx playwright show-report",
+    "allure:generate": "npx allure generate ./allure-results --clean",
+    "allure:open": "npx allure open ./allure-report",
+    "allure:serve": "npx allure serve ./allure-results",
+    "test:report": "npm run test && npm run allure:generate"
   },
   "keywords": [],
   "author": "",
@@ -15,6 +19,8 @@
     "@azure/identity": "^4.14.1",
     "@azure/playwright": "^1.1.6",
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "allure": "^3.34.1",
+    "allure-playwright": "^3.16.0"
   }
 }

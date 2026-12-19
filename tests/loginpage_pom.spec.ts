@@ -15,3 +15,5 @@ test('Login test using Page Object Model', async ({ page }) => {
     await expect(page).toHaveURL('https://practicesoftwaretesting.com/auth/login')   
 
 });
+
+

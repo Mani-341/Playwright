@@ -12,7 +12,7 @@ const test = base.extend<TestFixtures>({
   },
 });
 
-test("custome fixture example", async ({ page, testData }) => {
+test("custom fixture example", async ({ page, testData }) => {
   await page.goto("https://practicesoftwaretesting.com", {
     waitUntil: "commit",
   });
